@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>2026 AI 账号安全加固 &amp; 美区 Apple ID 防锁机互动自检清单</title>
+  <meta name="description" content="免费开源的 2026 AI 账号安全与防封自检工具：逐项核验 ChatGPT / Gemini / Grok 2FA 动态验证器配置、非交密兑换安全核验 7 条、美区 Apple ID 仅登 App Store 防锁机规范。" />
+  <meta name="robots" content="index,follow" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "2026 AI Account Security & US Apple ID Anti-Lock Checklist",
+    "applicationCategory": "SecurityApplication",
+    "operatingSystem": "Web",
+    "inLanguage": "zh-CN",
+    "description": "Interactive 12-point security checklist for ChatGPT, Gemini, Grok 2FA setup, third-party top-up vetting, and US Apple ID anti-lock compliance.",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #f5f7f6;
+      --card: #ffffff;
+      --ink: #102026;
+      --sub: #4f636a;
+      --line: #dce4e1;
+      --brand: #0d7a66;
+      --brand-soft: #e3f6f1;
+      --danger: #b91c1c;
+      --danger-soft: #fef2f2;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.7;
+    }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 34px 20px 64px; }
+    header {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 28px 32px;
+      margin-bottom: 22px;
+      box-shadow: 0 8px 26px rgba(16, 32, 38, 0.05);
+    }
+    .badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--brand-soft);
+      color: var(--brand);
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    h1 { margin: 0 0 8px; font-size: 27px; line-height: 1.3; }
+    .lead { margin: 0; color: var(--sub); font-size: 15px; }
+    .score-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-top: 18px;
+      padding: 14px 18px;
+      background: #f0f6f4;
+      border: 1px solid #cce6df;
+      border-radius: 14px;
+    }
+    .score-num { font-size: 18px; font-weight: 800; color: var(--brand); }
+    .progress-track { flex: 1 1 220px; height: 10px; background: #d6e6e1; border-radius: 999px; overflow: hidden; }
+    .progress-fill { height: 100%; width: 0%; background: var(--brand); transition: width 0.2s ease; }
+    .reset-btn {
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .section {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 22px 26px;
+      margin-bottom: 20px;
+    }
+    .section h2 { margin: 0 0 6px; font-size: 19px; }
+    .section .desc { margin: 0 0 14px; font-size: 13.5px; color: var(--sub); }
+    .warn-box {
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: var(--danger-soft);
+      border: 1px solid #fecaca;
+      color: var(--danger);
+      font-size: 13.5px;
+      margin-bottom: 14px;
+    }
+    .checklist { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+    .checklist li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #fafcfb;
+    }
+    .checklist li.done { background: var(--brand-soft); border-color: #a8dfd1; }
+    .checklist input[type="checkbox"] { width: 18px; height: 18px; margin-top: 3px; accent-color: var(--brand); cursor: pointer; flex: none; }
+    .checklist label { cursor: pointer; flex: 1; font-size: 14px; }
+    .checklist strong { display: block; margin-bottom: 2px; }
+    .checklist small { color: var(--sub); display: block; font-size: 13px; }
+    a { color: var(--brand); text-decoration: none; font-weight: 600; }
+    a:hover { text-decoration: underline; }
+    .refs { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 8px 18px; list-style: none; padding: 0; margin: 12px 0 0; }
+    .refs li { padding: 7px 0; border-bottom: 1px dashed var(--line); font-size: 13.5px; }
+    footer { text-align: center; color: var(--sub); font-size: 13px; margin-top: 26px; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <span class="badge">开源安全清单 · 纯静态本地运行 · MIT License</span>
+      <h1>2026 AI 账号安全加固 &amp; 美区 Apple ID 防锁机互动自检清单</h1>
+      <p class="lead">专为使用 ChatGPT Plus / Pro、Google Antigravity / Gemini、Grok 与美区 App Store 的个人用户设计。逐项打钩完成 12 项核心自检，避免封号、丢号、锁机或踩中劣质渠道。</p>
+      <div class="score-bar">
+        <span class="score-num" id="scoreLabel">安全自检进度：0 / 12（0%）</span>
+        <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+        <button class="reset-btn" type="button" onclick="resetChecks()">重置勾选</button>
+      </div>
+    </header>
+
+    <section class="section">
+      <h2>一、美区 Apple ID 绝对防锁机规范（4 项）</h2>
+      <p class="desc">使用海外 Apple ID 下载 ChatGPT、Gemini、Grok 等 iOS 客户端时，最致命的错误就是在系统「设置」里登录 iCloud。</p>
+      <div class="warn-box"><strong>铁律警告：</strong>非本人长期实名注册的美区 Apple ID，<strong>绝对只能在「App Store」图标内登录</strong>，严禁在手机「设置 → 顶部 Apple ID / iCloud」登录，否则账号异常时可能触发设备激活锁！</div>
+      <ul class="checklist">
+        <li>
+          <input type="checkbox" id="c1" />
+          <label for="c1"><strong>仅在 App Store 右上角头像处退出并登录美区账号</strong><small>核对 iOS 系统「设置」顶部仍保持你自己的国区私人 iCloud，通讯录/照片/查找我的 iPhone 全程隔离。<a href="https://aiytw.com/guide/meiqu-apple-id-shiyong-yu-baocun">查看美区 Apple ID 防锁机图文规范 →</a></small></label>
+        </li>
+        <li>
+          <input type="checkbox" id="c2" />
+          <label for="c2"><strong>收到独立账号后立即修改密码、密保问题与绑定手机</strong><small>修改密码前先在 appleid.apple.com 核对安全设置，不要把重要个人资料同步进下载专用号。</small></label>
+        </li>
+        <li>
+          <input type="checkbox" id="c3" />
+          <label for="c3"><strong>App 下载完成后及时切回自己的常用国区 App Store</strong><small>已下载的 ChatGPT / Grok / Gemini App 切回国区账号后仍可正常打开使用，需要更新版本时再临时切回。</small></label>
+        </li>
+        <li>
+          <input type="checkbox" id="c4" />
+          <label for="c4"><strong>关闭「双重认证自动信任陌生设备」并离线备份账号资料</strong><small>防止长期未登忘记密保，同时避免多人共享同一个美区 ID 触发风控锁定。</small></label>
+        </li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <h2>二、ChatGPT / 成品号 2FA 动态验证器与改密规范（4 项）</h2>
+      <p class="desc">面向使用成品号（<code>邮箱-密码-2fa</code>）或高价值个人订阅账号的 4 项安全动作。</p>
+      <ul class="checklist">
+        <li>
+          <input type="checkbox" id="c5" />
+          <label for="c5"><strong>使用 TOTP 验证器导入 2FA 密钥（而非直接粘贴密钥字符串）</strong><small>将第 3 段 2FA 密钥导入 Google Authenticator / Bitwarden / 1Password，生成每 30 秒刷新的 6 位数字。<a href="https://aiytw.com/guide/chatgpt-plus-chengpin-hao-gaibang-2fa-jiaocheng">查看 2FA 导入与安全改密教程 →</a></small></label>
+        </li>
+        <li>
+          <input type="checkbox" id="c6" />
+          <label for="c6"><strong>核对手机与电脑已开启「自动设置时间与时区」</strong><small>系统时间若与标准 UTC 偏差超过 30 秒，TOTP 6 位动态验证码将持续报错无法通过登录校验。</small></label>
+        </li>
+        <li>
+          <input type="checkbox" id="c7" />
+          <label for="c7"><strong>第一时间修改高强度独立密码，并开启专属邮箱保护</strong><small>绝不与其他网站复用密码，也绝不把 2FA 密钥或恢复码截图发进公开聊天群。</small></label>
+        </li>
+        <li>
+          <input type="checkbox" id="c8" />
+          <label for="c8"><strong>杜绝多人合租共享号、反代 API 转发与「日区 0 元试用」黑产脚本</strong><small>多人异地高频并发与 0 元购脚本是 2026 年 OpenAI 批量封号的头号诱因。<a href="https://aiytw.com/guide/chatgpt-plus-bei-feng-zenme-ban">查看被封原因判断与避坑指南 →</a></small></label>
+        </li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <h2>三、第三方自助充值与凭据安全核验（4 项）</h2>
+      <p class="desc">需要为个人老账号开通 Plus / Pro / Gemini / Grok 时，先对照以下 4 条安全底线。</p>
+      <ul class="checklist">
+        <li>
+          <input type="checkbox" id="c9" />
+          <label for="c9"><strong>优先选择「不交出账号密码」的自助兑换模式</strong><small>例如使用 <code>/api/auth/session</code> 或 <code>grok.com</code> 的 <code>sso</code> Cookie 完成自助校验，订阅开在自己原号上。<a href="https://aiytw.com/guide/gpt-daichong-zenme-panduan-kaopu">查看 7 条靠谱渠道核验清单 →</a></small></label>
+        </li>
+        <li>
+          <input type="checkbox" id="c10" />
+          <label for="c10"><strong>核实是否支持明确质保周期（如 30 天订阅质保）与透明补差规则</strong><small>警惕远低于正常区域汇率成本的异常低价，防范盗刷黑卡导致数天后掉订阅甚至连累封号。<a href="https://aiytw.com/guide/gpt-dijia-daichong">了解低价代充成本逻辑 →</a></small></label>
+        </li>
+        <li>
+          <input type="checkbox" id="c11" />
+          <label for="c11"><strong>核对充值前账号没有生效中的冲突订阅，且保留好订单号</strong><small>自助兑换前确认 <code>/api/auth/session</code> 非空对象 <code>{}</code>；若返回空对象先在同浏览器登录刷新。<a href="https://aiytw.com/guide/chatgpt-session-token-huoqu-shibai">查看 Session 返回 {} 修复 →</a></small></label>
+        </li>
+        <li>
+          <input type="checkbox" id="c12" />
+          <label for="c12"><strong>确认地区归属与客户端网络环境匹配（Codex / Antigravity）</strong><small>使用 Google Antigravity 前先查 <code>policies.google.com/terms</code> 归属地区；使用 Codex CLI 遇 1455 端口冲突改用 <code>--device-auth</code>。<a href="https://aiytw.com/guide/google-antigravity-diqu-shouxian-gaiqu-jiaocheng">查看 Antigravity 官方改区步骤 →</a></small></label>
+        </li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <h2>四、2026 完整图文参考与配套开源工具</h2>
+      <ul class="refs">
+        <li><a href="https://aiytw.com/guide">阿杨ai源头 · 全站 30 篇 AI 排障与选型总目录</a></li>
+        <li><a href="https://aiytw.com/guide/gpt-daichong-chongzhi-jiaocheng">GPT 代充充值教程：CDK 卡密 30 秒兑换步骤</a></li>
+        <li><a href="https://aiytw.com/guide/chatgpt-plus-meiqu-banjia-10-meiyuan-gonglue">ChatGPT Plus 美区半价 $10 攻略与日区 0 元避坑</a></li>
+        <li><a href="https://aiytw.com/guide/chatgpt-plus-yinhangka-beiju-zenme-ban">ChatGPT Plus 银行卡被拒 6 类 Stripe 排查</a></li>
+        <li><a href="https://aiytw.com/guide/codex-baocuo-403-denglu-shibai-jiejue">OpenAI Codex 403 / 1455 / WSL2 完整排查手册</a></li>
+        <li><a href="https://aiytw.com/guide/google-antigravity-baocuo-kalu-429-jiejue">Google Antigravity 卡加载与 429 额度排查</a></li>
+        <li><a href="https://aiytw.com/guide/grok-sso-cookie-huoqu-jiaocheng">Grok 会员代充 sso Cookie 提取步骤</a></li>
+        <li><a href="https://aiytw.com/products/ios">美区 Apple ID 账号详情与说明</a></li>
+      </ul>
+    </section>
+
+    <footer>
+      <p>MIT 开源安全清单 · 配套纯静态开源工具网：
+        <a href="https://ai-error-code-lookup.pages.dev/">AI 报错码速查（Cloudflare）</a> ·
+        <a href="https://chatgpt-payment-session-debugger.netlify.app/">支付拒付与 Session 校验器（Netlify）</a> ·
+        <a href="https://ayai.codeberg.page/">2026 Global AI Plans Matrix（Codeberg）</a> ·
+        <a href="https://ai-cli-troubleshooting-docs.readthedocs.io/zh-cn/latest/">AI CLI 排障文档（Read the Docs）</a> ·
+        <a href="https://yunrongy424-oss.github.io/chatgpt-plus-china-guide/">GitHub Pages 总站</a> ·
+        <a href="https://aiytw.com/">aiytw.com</a>
+      </p>
+    </footer>
+  </main>
+
+  <script>
+    const boxes = Array.from(document.querySelectorAll('.checklist input[type="checkbox"]'));
+    function updateScore() {
+      let done = 0;
+      boxes.forEach((b) => {
+        const li = b.closest('li');
+        if (b.checked) { done++; li.classList.add('done'); }
+        else { li.classList.remove('done'); }
+      });
+      const pct = Math.round((done / boxes.length) * 100);
+      document.getElementById('scoreLabel').textContent = `安全自检进度：${done} / ${boxes.length}（${pct}%）`;
+      document.getElementById('progressFill').style.width = pct + '%';
+    }
+    function resetChecks() {
+      boxes.forEach((b) => { b.checked = false; });
+      updateScore();
+    }
+    boxes.forEach((b) => b.addEventListener('change', updateScore));
+    updateScore();
+  </script>
+</body>
+</html>
